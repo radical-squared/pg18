@@ -1,0 +1,39 @@
+# ha-addons/postgresql18/config.yaml
+name: PostgreSQL 18 (docker-library)
+version: "1.0.0"
+slug: postgresql18
+description: Postgres 18 oparty na obrazie docker-library/postgres:18-trixie, z danymi w /data/pgdata
+url: https://hub.docker.com/_/postgres
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+init: false            # nie używamy s6; proces główny to postgres
+host_network: false
+ports:
+  "5432/tcp": 5432
+map:
+  - data:rw             # persistencja: /data w add-onie
+ingress: false
+panel_icon: mdi:database
+# Możesz dodać FULL_ACCESS=false, jeśli nie potrzebujesz
+privileged: []
+# Konfiguracja użytkownika
+options:
+  username: homeassistant
+  password: ""
+  database: homeassistant
+  listen_addresses: "*"
+  port: 5432
+  extra_conf:
+    - "shared_buffers=256MB"
+    - "max_connections=50"
+schema:
+  username: str
+  password: str
+  database: str
+  listen_addresses: str
+  port: int
+  extra_conf:
+    - str
